@@ -1121,6 +1121,110 @@ header{background:linear-gradient(100deg,#431407 0%,#7c2d12 45%,#c2410c 78%,#ea5
 .btn,.pbtn{border-radius:16px 6px 16px 6px}
 footer{border-radius:40px 14px 0 0}
 @media(max-width:480px){.hd{height:68px}.logo{height:44px;max-width:132px;padding:4px 8px}.wallet{height:38px;padding:0 12px 0 9px;font-size:13.5px}.avatar{width:38px;height:38px}.grid{gap:12px}.card{border-radius:22px 8px 22px 8px}.card p{font-size:10.5px;padding:9px}.sec h2{font-size:16.5px;padding:8px 16px 8px 13px}.hero{border-radius:26px 10px 26px 10px}}
+
+/* ===== MISU AI TOP UP — big visual upgrade: orange ember ===== */
+:root{--ember:#ea580c;--ember2:#f97316;--amber:#f59e0b;--gold2:#fbbf24;--ink:#431407;--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 480px at 85% -120px,rgba(249,115,22,.20),transparent 65%),radial-gradient(700px 520px at -15% 38%,rgba(245,158,11,.14),transparent 65%),linear-gradient(180deg,#fff7ed,#fffaf5 420px,#fff7ed)}
+::selection{background:#fed7aa;color:#7c2d12}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid rgba(245,158,11,.65);outline-offset:2px}
+
+/* animated gradient header */
+header{background:linear-gradient(100deg,#431407,#7c2d12 30%,#c2410c 55%,#ea580c 78%,#f59e0b 110%);background-size:220% 100%;animation:emberFlow 9s ease-in-out infinite alternate;border-bottom:3px solid var(--amber);box-shadow:0 16px 38px -16px rgba(67,20,7,.8)}
+@keyframes emberFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.logo{transition:transform .35s var(--ease),box-shadow .35s}
+.logo:hover{transform:translateY(-1px) rotate(-.5deg);box-shadow:0 12px 26px -8px rgba(0,0,0,.6),0 0 0 3px rgba(251,191,36,.45)}
+.wallet{transition:transform .25s var(--ease),box-shadow .25s}
+.wallet:hover{transform:translateY(-2px);box-shadow:0 14px 26px -10px rgba(0,0,0,.65),0 0 18px rgba(251,191,36,.55)}
+.wallet:active{transform:scale(.96)}
+.avatar{transition:transform .25s var(--ease),box-shadow .25s}
+.avatar:hover{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(251,191,36,.6),0 12px 22px -10px rgba(0,0,0,.6)}
+
+/* notice marquee */
+.misu-notice{overflow:hidden;justify-content:flex-start;gap:10px;box-shadow:0 14px 30px -18px rgba(67,20,7,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.misu-notice .mq{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.misu-notice .mq-track{display:inline-flex;gap:56px;white-space:nowrap;padding-left:8px;animation:mqScroll 18s linear infinite;will-change:transform}
+.misu-notice:hover .mq-track{animation-play-state:paused}
+@keyframes mqScroll{to{transform:translateX(calc(-50% - 28px))}}
+
+/* hero glow */
+.hero{box-shadow:0 0 0 1px rgba(245,158,11,.35),0 30px 60px -24px rgba(194,65,12,.65),0 0 44px -8px rgba(249,115,22,.55);transition:box-shadow .4s var(--ease),transform .4s var(--ease)}
+.hero:hover{box-shadow:0 0 0 1px rgba(251,191,36,.6),0 36px 70px -24px rgba(194,65,12,.75),0 0 64px -6px rgba(249,115,22,.7)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.20) 50%,transparent 65%);background-size:250% 100%;animation:heroShine 5.5s ease-in-out infinite}
+@keyframes heroShine{0%{background-position:120% 0}55%,100%{background-position:-120% 0}}
+.dots i{transition:all .4s var(--ease)}
+.dots i.on{background:linear-gradient(90deg,var(--gold2),var(--ember2));box-shadow:0 0 14px rgba(245,158,11,.95)}
+
+/* quick tiles + category pills */
+.q{transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.q:hover{transform:translateY(-3px);border-color:rgba(245,158,11,.7);box-shadow:0 18px 32px -18px rgba(194,65,12,.55)}
+.q:active{transform:scale(.97)}
+.cat-pills{display:flex;gap:9px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;border:1.5px solid rgba(234,88,12,.35);background:linear-gradient(120deg,#fff,#ffedd5);color:#9a3412;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.3px;padding:9px 16px;border-radius:999px;cursor:pointer;box-shadow:0 8px 18px -12px rgba(194,65,12,.6);transition:all .3s var(--ease)}
+.cat-pill:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:0 14px 24px -12px rgba(194,65,12,.7),0 0 14px rgba(245,158,11,.35)}
+.cat-pill:active{transform:scale(.95)}
+.cat-pill.on{background:linear-gradient(100deg,#431407,#c2410c 60%,#ea580c);color:#fff;border-color:transparent;box-shadow:0 14px 26px -12px rgba(124,45,18,.85),0 0 18px rgba(249,115,22,.45)}
+.sec{scroll-margin-top:96px}
+.sec h2{transition:transform .3s var(--ease),box-shadow .3s}
+.sec h2:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:7px 8px 0 rgba(245,158,11,.5),0 16px 28px -16px rgba(67,20,7,.7)}
+
+/* product cards */
+.card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:rgba(245,158,11,.75);box-shadow:9px 12px 0 rgba(234,88,12,.28),0 28px 44px -20px rgba(67,20,7,.6),0 0 26px -6px rgba(249,115,22,.45)}
+.card:active{transform:scale(.96);transition-duration:.12s}
+.card .thumb img{transition:transform .5s var(--ease)}
+.card:hover .thumb img{transform:scale(1.07)}
+
+/* skeleton shimmer behind images */
+.ph{background:linear-gradient(110deg,#ffedd5 30%,#fff7ed 48%,#fed7aa 62%,#ffedd5 78%) 0 0/220% 100%;animation:skel 1.6s linear infinite}
+@keyframes skel{to{background-position:-220% 0}}
+.ph img{animation:imgIn .55s var(--ease) both}
+@keyframes imgIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+
+/* packages */
+.pk{transition:transform .3s var(--ease),box-shadow .3s,border-color .3s,background .3s}
+.pk:hover{transform:translateY(-3px);border-color:rgba(245,158,11,.8);box-shadow:0 16px 28px -16px rgba(194,65,12,.6)}
+.pk:active{transform:scale(.96);transition-duration:.12s}
+.pk.on{border-color:var(--amber);background:linear-gradient(160deg,#fff7ed,#ffedd5);box-shadow:0 0 0 3px rgba(245,158,11,.35),0 16px 30px -14px rgba(234,88,12,.85),0 0 26px -4px rgba(249,115,22,.65);animation:pkPulse 1.8s ease-in-out infinite}
+@keyframes pkPulse{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.30),0 16px 30px -14px rgba(234,88,12,.85),0 0 20px -4px rgba(249,115,22,.5)}50%{box-shadow:0 0 0 4px rgba(245,158,11,.5),0 16px 30px -14px rgba(234,88,12,.9),0 0 34px -2px rgba(249,115,22,.8)}}
+.pk.on:after{background:linear-gradient(135deg,var(--gold2),var(--ember));box-shadow:0 6px 14px -6px rgba(234,88,12,.9)}
+.pv-hero{box-shadow:0 24px 46px -22px rgba(194,65,12,.6),0 0 34px -10px rgba(249,115,22,.5)}
+.pv-pill{box-shadow:0 10px 20px -12px rgba(234,88,12,.8)}
+.btn,.pbtn{position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .3s,filter .3s}
+.btn:hover,.pbtn:hover{filter:brightness(1.06);box-shadow:0 18px 34px -14px rgba(234,88,12,.95),0 0 24px -6px rgba(249,115,22,.7)}
+.btn:active,.pbtn:active{transform:scale(.97)}
+.btn:after,.pbtn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;pointer-events:none;transition:background-position .7s var(--ease)}
+.btn:hover:after,.pbtn:hover:after{background-position:-120% 0}
+
+/* latest orders */
+.lo-row{transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.lo-row:hover{transform:translateY(-2px);border-color:rgba(245,158,11,.7);box-shadow:0 16px 28px -18px rgba(194,65,12,.55)}
+
+/* floating bottom nav */
+.nav{bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 28px),520px);background:linear-gradient(100deg,rgba(67,20,7,.96),rgba(124,45,18,.96) 55%,rgba(154,52,18,.96));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border:1.5px solid rgba(245,158,11,.65);box-shadow:0 24px 48px -16px rgba(67,20,7,.85),0 0 30px -8px rgba(249,115,22,.55);animation:navFloat 4.5s ease-in-out infinite}
+@keyframes navFloat{0%,100%{margin-bottom:0}50%{margin-bottom:4px}}
+.nav a{transition:color .3s,transform .3s var(--ease)}
+.nav a:active{transform:scale(.92)}
+.nav a.on{color:#fff;text-shadow:0 0 14px rgba(251,191,36,.8)}
+.nav a.on svg{filter:drop-shadow(0 0 6px rgba(251,191,36,.85))}
+.nav a.add i{box-shadow:0 16px 30px -10px rgba(234,88,12,.95),0 0 24px -4px rgba(245,158,11,.8);transition:transform .35s var(--ease)}
+.nav a.add:active i{transform:rotate(45deg) scale(.92)}
+
+/* dark footer */
+footer{background:radial-gradient(700px 320px at 80% -60px,rgba(249,115,22,.35),transparent 65%),linear-gradient(180deg,#2b1206,#1c0a03 55%,#120601);box-shadow:0 -24px 50px -30px rgba(67,20,7,.8)}
+footer .chips span{transition:all .3s var(--ease)}
+footer .chips span:hover{transform:translateY(-2px);border-color:rgba(245,158,11,.7);color:#fcd34d}
+footer .help{transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+footer .help:hover{transform:translateY(-2px);border-color:rgba(245,158,11,.65);box-shadow:0 18px 34px -20px rgba(0,0,0,.8)}
+.fb{box-shadow:0 18px 36px -12px rgba(234,88,12,.9),0 0 26px -6px rgba(249,115,22,.7);transition:transform .3s var(--ease)}
+.fb:hover{transform:translateY(-3px) scale(1.04)}
+.fb:active{transform:scale(.94)}
+
+@media(max-width:480px){.cat-pills{padding-top:12px}.cat-pill{font-size:12px;padding:8px 14px}.misu-notice .mq-track{animation-duration:14s}}
+@media(prefers-reduced-motion:reduce){header,.hero:after,.misu-notice .mq-track,.ph,.pk.on,.nav{animation:none!important}html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -1173,7 +1277,7 @@ footer{border-radius:40px 14px 0 0}
 </header>
 
 <main class="wrap" id="homeView">
-  <div class="misu-notice"><svg class="i"><use href="#info"/></svg><span>অর্ডারে সমস্যা হলে Telegram-এ স্ক্রিনশট ও ট্রানজেকশন আইডি পাঠান</span></div>
+  <div class="misu-notice"><svg class="i"><use href="#info"/></svg><span class="mq"><span class="mq-track"><span>অর্ডারে সমস্যা হলে Telegram-এ স্ক্রিনশট ও ট্রানজেকশন আইডি পাঠান</span><span aria-hidden="true">অর্ডারে সমস্যা হলে Telegram-এ স্ক্রিনশট ও ট্রানজেকশন আইডি পাঠান</span></span></span></div>
   <section class="hero" id="heroSlider">
     <div class="track" id="track">
       <div class="slide"><img src="Banner 1.jpg" alt="Banner 1" draggable="false" decoding="async" fetchpriority="high"></div>
@@ -1189,7 +1293,9 @@ footer{border-radius:40px 14px 0 0}
     <a class="q" href="#" data-link="youtube-channel"><span class="ic"><svg class="f"><use href="#yt"/></svg></span><span><small>Channel</small><b>YouTube</b></span></a>
   </div>
 
-  <div class="sec"><h2><em>FREE FIRE TOPUP</em></h2></div>
+  <nav class="cat-pills" aria-label="Categories"><button type="button" class="cat-pill on" data-cat="cat-ff">🔥 Free Fire</button><button type="button" class="cat-pill" data-cat="cat-uid">UID Checker</button><button type="button" class="cat-pill" data-cat="cat-coins">Digital Coins</button><button type="button" class="cat-pill" data-cat="cat-shells">Shells</button><button type="button" class="cat-pill" data-cat="cat-games">Games</button><button type="button" class="cat-pill" data-cat="cat-sub">Subscription</button><button type="button" class="cat-pill" data-cat="cat-usdt">USDT</button><button type="button" class="cat-pill" data-cat="cat-latest">Latest Orders</button></nav>
+
+  <div class="sec" id="cat-ff"><h2><em>FREE FIRE TOPUP</em></h2></div>
   <div class="grid">
     <a class="card" href="#ff-likes" data-open="ff-likes"><div class="thumb ph"><img src="FF LIKES.jpg" alt="FF Likes" loading="lazy" decoding="async"></div><p>FF Likes</p></a>
     <a class="card" href="#uid-topup" data-open="uid-topup"><div class="thumb ph"><img src="UID TOPUP (BD).jpg" alt="UID Topup (BD)" loading="lazy" decoding="async"></div><p>UID Topup (BD)</p></a>
@@ -1200,12 +1306,12 @@ footer{border-radius:40px 14px 0 0}
     <a class="card" href="#unipin" data-open="unipin"><div class="thumb ph"><img src="UNIPIN.jpg" alt="UniPin" loading="lazy" decoding="async"></div><p>UniPin</p></a>
   </div>
 
-  <div class="sec"><h2><em>UID CHECKER</em></h2></div>
+  <div class="sec" id="cat-uid"><h2><em>UID CHECKER</em></h2></div>
   <div class="grid">
     <a class="card" href="#uid-checker" data-open="uid-checker"><div class="thumb ph"><img src="uid checker.jpg" alt="UID Checker" loading="lazy" decoding="async"></div><p>UID Checker</p></a>
   </div>
 
-  <div class="sec"><h2><em>DIGITAL COINS</em></h2></div>
+  <div class="sec" id="cat-coins"><h2><em>DIGITAL COINS</em></h2></div>
   <div class="grid">
     <a class="card" href="#e-football" data-open="e-football"><div class="thumb ph"><img src="E FOOTBALL.jpg" alt="E Football" loading="lazy" decoding="async"></div><p>E Football</p></a>
     <a class="card" href="#tiktok-coin" data-open="tiktok-coin"><div class="thumb ph" style="background:#000"><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#000 30%,#1c1c1c);color:#fff"><span style="font-size:46px;line-height:1;text-shadow:3px 3px 0 #fe2c55,-3px -3px 0 #25f4ee">♪</span><span style="margin-top:8px;font-size:13px;font-weight:800;letter-spacing:1px">TIKTOK COIN</span></span></div><p>TikTok Coin</p></a>
@@ -1213,14 +1319,14 @@ footer{border-radius:40px 14px 0 0}
   </div>
 
 
-  <div class="sec"><h2><em>SHELLS &amp; VOUCHERS</em></h2></div>
+  <div class="sec" id="cat-shells"><h2><em>SHELLS &amp; VOUCHERS</em></h2></div>
   <div class="grid">
     <a class="card" href="#malwisa-shell" data-open="malwisa-shell"><div class="thumb ph"><img src="MALWISA SHELL.jpg" alt="Malwisa Shell" loading="lazy" decoding="async"></div><p>Malwisa Shell</p></a>
     <a class="card" href="#indonesia-shell" data-open="indonesia-shell"><div class="thumb ph"><img src="INDONESIA SHELL.jpg" alt="Indonesia Shell" loading="lazy" decoding="async"></div><p>Indonesia Shell</p></a>
     <a class="card" href="#singapore-shell" data-open="singapore-shell"><div class="thumb ph"><img src="SINGAPORE SHELL.jpg" alt="Singapore Shell" loading="lazy" decoding="async"></div><p>Singapore Shell</p></a>
   </div>
 
-  <div class="sec"><h2><em>GAMES</em></h2></div>
+  <div class="sec" id="cat-games"><h2><em>GAMES</em></h2></div>
   <div class="grid">
     <a class="card" href="#pubg-mobile" data-open="pubg-mobile"><div class="thumb ph"><img src="PUBG MOBILE.jpg" alt="PUBG Mobile" loading="lazy" decoding="async"></div><p>PUBG Mobile</p></a>
     <a class="card" href="#call-of-duty" data-open="call-of-duty"><div class="thumb ph"><img src="CALL OF DUTY.jpg" alt="Call of Duty" loading="lazy" decoding="async"></div><p>Call of Duty</p></a>
@@ -1228,7 +1334,7 @@ footer{border-radius:40px 14px 0 0}
     <a class="card" href="#delta-force" data-open="delta-force"><div class="thumb ph"><img src="DELTA FORCE.jpg" alt="Delta Force" loading="lazy" decoding="async"></div><p>Delta Force</p></a>
   </div>
 
-  <div class="sec"><h2><em>SUBSCRIPTION</em></h2></div>
+  <div class="sec" id="cat-sub"><h2><em>SUBSCRIPTION</em></h2></div>
   <div class="grid">
     <a class="card" href="#canva-pro" data-open="canva-pro"><div class="thumb ph"><img src="CANVA PRO.jpg" alt="Canva Pro" loading="lazy" decoding="async"></div><p>Canva Pro</p></a>
     <a class="card" href="#capcut-premium" data-open="capcut-premium"><div class="thumb ph"><img src="CAPCUT PREMIUM.jpg" alt="CapCut Premium" loading="lazy" decoding="async"></div><p>CapCut Premium</p></a>
@@ -1241,7 +1347,7 @@ footer{border-radius:40px 14px 0 0}
     <a class="card" href="#chatgpt-plus" data-open="chatgpt-plus"><div class="thumb ph"><img src="CHATGPT PLUS.jpg" alt="ChatGPT Plus" loading="lazy" decoding="async"></div><p>ChatGPT Plus</p></a>
   </div>
 
-  <div class="sec"><h2><em>USDT &amp; DOLLAR</em></h2></div>
+  <div class="sec" id="cat-usdt"><h2><em>USDT &amp; DOLLAR</em></h2></div>
   <div class="grid">
     <a class="card" href="#usdt-buy" data-open="usdt-buy"><div class="thumb ph"><img src="USDT BUY.jpg" alt="USDT Buy" loading="lazy" decoding="async"></div><p>USDT Buy</p></a>
     <a class="card" href="#usdt-sell" data-open="usdt-sell"><div class="thumb ph"><img src="USDT SELL.jpg" alt="USDT Sell" loading="lazy" decoding="async"></div><p>USDT Sell</p></a>
@@ -1249,7 +1355,7 @@ footer{border-radius:40px 14px 0 0}
   </div>
 
   <div id="latestOrders" hidden>
-    <div class="sec"><h2><em>LATEST ORDERS</em></h2></div>
+    <div class="sec" id="cat-latest"><h2><em>LATEST ORDERS</em></h2></div>
     <div class="lo-list" id="latestOrdersList"></div>
   </div>
 
@@ -7836,6 +7942,9 @@ window.__submitOrder=function(viewId,productKey,sel,buy,toastFn){
     })
     .catch(function(){});
 })();
+</script>
+<script>
+(function(){var bar=document.querySelector('.cat-pills');if(!bar)return;bar.addEventListener('click',function(e){var b=e.target.closest('.cat-pill');if(!b)return;bar.querySelectorAll('.cat-pill').forEach(function(p){p.classList.toggle('on',p===b)});var t=document.getElementById(b.getAttribute('data-cat'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});})();
 </script>
 </body>
 </html>
