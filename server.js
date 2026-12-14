@@ -1640,12 +1640,12 @@ function applySiteConfig(html) {
   return html;
 }
 
-// ===== SEO / Google indexing (Misu Top Up) =====
+// ===== SEO / Google indexing (Misu AI Top Up) =====
 // Fixed search title/meta, applied on every homepage render regardless of
 // the admin siteName. The visible site name/logo in the page body (set by
 // applyTexts from admin config) is intentionally left unchanged.
-const SEO_TITLE = 'Misu Top Up – Free Fire Diamond Top Up BD';
-const SEO_DESC = 'Free Fire diamond top up Bangladesh — UID topup, weekly/monthly, PUBG UC, TikTok coin, IMO diamonds at Misu Top Up. বিকাশ/নগদ পেমেন্ট, দ্রুত ডেলিভারি।';
+const SEO_TITLE = 'Misu AI Top Up – Free Fire Diamond Top Up BD';
+const SEO_DESC = 'Free Fire diamond top up Bangladesh — UID topup, weekly/monthly, PUBG UC, TikTok coin, IMO diamonds at Misu AI Top Up. বিকাশ/নগদ পেমেন্ট, দ্রুত ডেলিভারি।';
 function seoLogoUrl() {
   return (config.logo && SAFE_FILE.test(config.logo))
     ? SITE_URL + '/uploads/' + config.logo
@@ -1665,13 +1665,13 @@ function applySeo(html) {
     '@graph': [
       {
         '@type': 'WebSite',
-        name: 'Misu Top Up',
+        name: 'Misu AI Top Up',
         alternateName: 'misutopup',
         url: SITE_URL + '/'
       },
       {
         '@type': 'Organization',
-        name: 'Misu Top Up',
+        name: 'Misu AI Top Up',
         alternateName: 'misutopup',
         url: SITE_URL + '/',
         logo: logo
@@ -1688,7 +1688,7 @@ function applySeo(html) {
     // 512x512 app icon for search/tab only; visible header logo unchanged.
     '<link rel="icon" type="image/jpeg" sizes="512x512" href="' + SITE_URL + '/icon-512.jpg">',
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="Misu Top Up">',
+    '<meta property="og:site_name" content="Misu AI Top Up">',
     '<meta property="og:title" content="' + esc(SEO_TITLE) + '">',
     '<meta property="og:description" content="' + esc(SEO_DESC) + '">',
     '<meta property="og:url" content="' + SITE_URL + '/">',
@@ -2612,9 +2612,9 @@ function handle(req, res) {
   if (pathname === '/manifest.webmanifest') {
     res.writeHead(200, { 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=86400' });
     return res.end(JSON.stringify({
-      name: 'Misu Top Up',
-      short_name: 'Misu Top Up',
-      description: 'Free Fire diamond top up Bangladesh - Misu Top Up',
+      name: 'Misu AI Top Up',
+      short_name: 'Misu AI Top Up',
+      description: 'Free Fire diamond top up Bangladesh - Misu AI Top Up',
       start_url: '/',
       scope: '/',
       display: 'standalone',
