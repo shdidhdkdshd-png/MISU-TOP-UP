@@ -1045,6 +1045,41 @@ body::before{will-change:auto}
 .lo-list,.lo-row{max-width:100%;overflow:hidden}
 .lo-row .lo-st{flex-shrink:0}
 @media(max-width:480px){.lo-row{gap:8px;padding:10px 12px}.lo-row .lo-inf b{font-size:13px}.lo-row .lo-st{font-size:10.5px;padding:4px 8px}.lo-thumb{width:40px;height:40px}}
+
+/* ===== misu-refresh: light layout refresh (orange theme kept) ===== */
+body{background:linear-gradient(180deg,#fff7ed 0,#fffaf5 340px,#fff7ed 100%)}
+.wrap{max-width:1080px;padding:0 20px}
+header{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(234,88,12,.16);box-shadow:0 10px 30px -18px rgba(124,45,18,.35)}
+.hd{height:72px}
+.misu-notice{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:99px;background:linear-gradient(90deg,#ffedd5,#fff7ed,#ffedd5);border:1px solid rgba(234,88,12,.22);color:#9a3412;font-size:13.5px;font-weight:600;text-align:center;box-shadow:0 8px 20px -14px rgba(234,88,12,.55)}
+.misu-notice svg{font-size:16px;color:var(--v);flex-shrink:0}
+.hero{margin-top:20px;border:1px solid rgba(234,88,12,.18);border-radius:28px;box-shadow:0 24px 48px -22px rgba(124,45,18,.45)}
+.quick{gap:12px;margin-top:18px}
+.q{padding:14px 10px;border-radius:18px;border-color:rgba(234,88,12,.16);box-shadow:0 10px 24px -16px rgba(124,45,18,.35)}
+.sec{justify-content:center;text-align:center;margin:44px 0 20px}
+.sec:before{content:"";flex:1;width:auto;height:1px;border-radius:0;background:linear-gradient(90deg,transparent,var(--bd))}
+.sec:after{background:linear-gradient(90deg,var(--bd),transparent)}
+.sec h2{font-size:22px;letter-spacing:.4px;white-space:nowrap}
+.grid{gap:16px}
+.card{padding:10px 10px 2px;border:1px solid rgba(234,88,12,.14);border-radius:22px;background:#fff;box-shadow:0 14px 30px -18px rgba(124,45,18,.35)}
+.card:before{display:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 38px -18px rgba(234,88,12,.45)}
+.card:active{transform:scale(.98);box-shadow:0 8px 18px -12px rgba(124,45,18,.35)}
+.card .thumb{border-radius:16px;overflow:hidden}
+.card p{min-height:46px;padding:10px 4px 8px}
+.pv-hero{border-radius:26px;box-shadow:0 18px 36px -22px rgba(124,45,18,.4)}
+.pv-box{border-radius:24px;box-shadow:0 14px 30px -20px rgba(124,45,18,.35)}
+#homeView{padding-bottom:12px}
+footer{margin-top:52px;padding-top:46px;border-top:0;border-radius:34px 34px 0 0;background:linear-gradient(180deg,#2b1206,#1c0a03);color:#ffedd5}
+footer h2{color:#fff}
+footer .note,footer .help,footer .chips span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.13);color:#ffedd5}
+footer .note p,footer .help p,footer .about p{color:#fed7aa}
+footer .warn2{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35)}
+footer .warn2 b{color:#fcd34d}
+footer .copy{border-top-color:rgba(255,255,255,.14);color:#fdba74}
+.nav{box-shadow:0 16px 36px -14px rgba(124,45,18,.35)}
+@media(min-width:760px){.wrap{padding:0 24px}.grid{gap:18px}.slide{aspect-ratio:2.4/1}.sec{margin:52px 0 22px}}
+@media(max-width:480px){.wrap{padding:0 16px}.grid{gap:12px}.card{padding:8px 8px 0;border-radius:19px}.card .thumb{border-radius:14px}.sec{margin:36px 0 16px}.sec h2{font-size:19px}.hero{margin-top:16px;border-radius:22px}.misu-notice{margin-top:14px;font-size:12.5px;padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -1097,6 +1132,7 @@ body::before{will-change:auto}
 </header>
 
 <main class="wrap" id="homeView">
+  <div class="misu-notice"><svg class="i"><use href="#info"/></svg><span>অর্ডারে সমস্যা হলে Telegram-এ স্ক্রিনশট ও ট্রানজেকশন আইডি পাঠান</span></div>
   <section class="hero" id="heroSlider">
     <div class="track" id="track">
       <div class="slide"><img src="Banner 1.jpg" alt="Banner 1" draggable="false" decoding="async" fetchpriority="high"></div>
