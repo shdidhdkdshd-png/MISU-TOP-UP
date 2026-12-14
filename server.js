@@ -1148,7 +1148,7 @@ function fftSyncStatusView() {
 }
 
 // ===== Admin দিয়ে বদলানো যায় এমন পেমেন্ট মাধ্যম =====
-// Add Money পেজে আলাদা মাধ্যমের কার্ড দেখানো হয় না (AmsYt-এর মতো ডিপোজিট ফ্লো):
+// Add Money পেজে আলাদা মাধ্যমের কার্ড দেখানো হয় না (ডিপোজিট ফ্লো):
 // UddoktaPay মাধ্যম (bKash/Nagad/Rocket/Upay) একসাথে একটাই "UddoktaPay" গেটওয়ে
 // কার্ড হয় — কাস্টমার টাকা লিখে Add Money চাপলে চেকআউট-v2 দিয়ে পেমেন্ট পেজে
 // যায়, আর মেথড সিলেকশন ওই চেকআউটেই হয়; চেকআউটে কোন গেটওয়ে দেখাবে সেটা
@@ -1830,7 +1830,7 @@ function makeUserSession(u, ms) {
 }
 function userCookie(req, sess, maxAge) {
   const secure = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' ? '; Secure' : '';
-  return 'ffx_user=' + encodeURIComponent(sess) + '; HttpOnly; Path=/; Max-Age=' + maxAge + '; SameSite=Lax' + secure;
+  return 'misu_user=' + encodeURIComponent(sess) + '; HttpOnly; Path=/; Max-Age=' + maxAge + '; SameSite=Lax' + secure;
 }
 function hashPassword(pw, salt) { return crypto.scryptSync(pw, salt, 64).toString('hex'); }
 function newSalt() { return crypto.randomBytes(16).toString('hex'); }
@@ -1841,7 +1841,7 @@ function getCookie(req, name) {
 }
 function readUserSession(req) {
   try {
-    const c = getCookie(req, 'ffx_user');
+    const c = getCookie(req, 'misu_user');
     if (!c) return null;
     const parts = c.split('.');
     if (parts.length !== 2) return null;
@@ -2667,7 +2667,7 @@ function handle(req, res) {
 
   if (pathname === '/auth/logout') {
     const secure = (req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' ? '; Secure' : '';
-    res.writeHead(302, { Location: '/#login', 'Set-Cookie': 'ffx_user=; HttpOnly; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax' + secure });
+    res.writeHead(302, { Location: '/#login', 'Set-Cookie': 'misu_user=; HttpOnly; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax' + secure });
     return res.end();
   }
 
